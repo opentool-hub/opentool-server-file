@@ -1,0 +1,30 @@
+.DS_Store
+
+# Python cache/bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+
+# Build artifacts
+build/
+dist/
+.pyinstaller/
+*.spec.bak
+
+# Packaging metadata
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Tool/editor state
+.idea/
+.vscode/
+
+# Logs
+log/
+*.log

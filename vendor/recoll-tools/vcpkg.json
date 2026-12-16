@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "opentool-server-file-recoll-tools",
+  "version-string": "1.44.0",
+  "dependencies": [
+    "libiconv",
+    "libxml2",
+    "libxslt",
+    "xapian",
+    "zlib"
+  ]
+}

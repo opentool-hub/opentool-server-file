@@ -1,0 +1,8 @@
+{
+  "name": "Recoll",
+  "version": "1.44.0",
+  "revision": "ba0d17630ddb2017d97102b3c73d7f145c6b9d8e",
+  "tag": "recoll-v1.44.0",
+  "repository": "https://framagit.org/medoc92/recoll.git",
+  "license": "GPL-2.0-or-later"
+}

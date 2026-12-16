@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "name": "xapian-core",
+      "version": "1.4.26",
+      "file": "sources/xapian-core-1.4.26.tar.xz",
+      "url": "https://www.recoll.org/downloads/recoll-windows-gpl/xapian-core-1.4.26.tar.xz",
+      "sha256": "9e6a7903806966d16ce220b49377c9c8fad667c8f0ffcb23a3442946269363a7",
+      "license": "GPL-2.0-or-later"
+    }
+  ]
+}

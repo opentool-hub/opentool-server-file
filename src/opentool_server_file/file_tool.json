@@ -1,0 +1,507 @@
+{
+  "opentool": "1.0.0",
+  "info": {
+    "title": "File Tool",
+    "version": "0.2.1"
+  },
+  "functions": [
+    {
+      "name": "pwd",
+      "description": "Get current working directory used by the tool.",
+      "parameters": [],
+      "return": {
+        "name": "PwdResult",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "cwd": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "cd",
+      "description": "Change current working directory used by the tool.",
+      "parameters": [
+        {
+          "name": "path",
+          "schema": {
+            "type": "string"
+          },
+          "description": "Target directory path. Supports relative path and ~.",
+          "required": true
+        }
+      ],
+      "return": {
+        "name": "CdResult",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "cwd": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "ls",
+      "description": "List entries under current directory or target directory.",
+      "parameters": [
+        {
+          "name": "path",
+          "schema": {
+            "type": "string"
+          },
+          "description": "Optional target directory path. Default is current directory.",
+          "required": false
+        },
+        {
+          "name": "show_hidden",
+          "schema": {
+            "type": "boolean"
+          },
+          "description": "Whether to include hidden files.",
+          "required": false
+        },
+        {
+          "name": "max_entries",
+          "schema": {
+            "type": "integer"
+          },
+          "description": "Maximum entries returned. Default 200.",
+          "required": false
+        }
+      ],
+      "return": {
+        "name": "LsResult",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "cwd": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "entries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "is_dir": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "tree",
+      "description": "List directory tree entries from current directory or target directory.",
+      "parameters": [
+        {
+          "name": "path",
+          "schema": {
+            "type": "string"
+          },
+          "description": "Optional target directory path. Default is current directory.",
+          "required": false
+        },
+        {
+          "name": "show_hidden",
+          "schema": {
+            "type": "boolean"
+          },
+          "description": "Whether to include hidden files.",
+          "required": false
+        },
+        {
+          "name": "max_depth",
+          "schema": {
+            "type": "integer"
+          },
+          "description": "Maximum recursion depth. Default 2.",
+          "required": false
+        },
+        {
+          "name": "max_entries",
+          "schema": {
+            "type": "integer"
+          },
+          "description": "Maximum entries returned. Default 500.",
+          "required": false
+        }
+      ],
+      "return": {
+        "name": "TreeResult",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "cwd": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "entries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "is_dir": {
+                    "type": "boolean"
+                  },
+                  "depth": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "file_stat",
+      "description": "Get metadata for a single file or directory.",
+      "parameters": [
+        {
+          "name": "path",
+          "schema": {
+            "type": "string"
+          },
+          "description": "Target path, absolute or relative to current directory.",
+          "required": true
+        }
+      ],
+      "return": {
+        "name": "FileStatResult",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "is_dir": {
+              "type": "boolean"
+            },
+            "time": {
+              "type": "string",
+              "description": "UTC datetime in ISO-8601 format"
+            },
+            "bytes": {
+              "type": "integer"
+            },
+            "ext": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "search_scope",
+      "description": "Get effective search scope and Recoll binding settings.",
+      "parameters": [],
+      "return": {
+        "name": "SearchScopeResult",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "cwd": {
+              "type": "string"
+            },
+            "default_folder": {
+              "type": "string"
+            },
+            "recoll_confdir": {
+              "type": "string"
+            },
+            "recoll_extra_dbs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "folder_arg_overrides_default": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "glob",
+      "description": "Find current filesystem paths using ripgrep glob matching. Defaults to the current directory and respects ignore files.",
+      "parameters": [
+        {
+          "name": "pattern",
+          "schema": { "type": "string" },
+          "description": "Required path glob, for example **/*.py.",
+          "required": true
+        },
+        {
+          "name": "path",
+          "schema": { "type": "string" },
+          "description": "Search root directory, absolute or relative to the current directory.",
+          "required": false
+        },
+        {
+          "name": "exclude",
+          "schema": { "type": "array", "items": { "type": "string" } },
+          "description": "Glob patterns to exclude.",
+          "required": false
+        },
+        {
+          "name": "show_hidden",
+          "schema": { "type": "boolean" },
+          "description": "Include hidden files and directories. Default false.",
+          "required": false
+        },
+        {
+          "name": "respect_ignore",
+          "schema": { "type": "boolean" },
+          "description": "Respect ripgrep and VCS ignore rules. Default true.",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "schema": { "type": "integer" },
+          "description": "Maximum paths returned. Default 200, maximum 5000.",
+          "required": false
+        },
+        {
+          "name": "timeout_ms",
+          "schema": { "type": "integer" },
+          "description": "Search timeout in milliseconds. Default 10000, maximum 60000.",
+          "required": false
+        }
+      ],
+      "return": { "name": "GlobResult", "schema": { "$ref": "#/schemas/GlobResult" } }
+    },
+    {
+      "name": "grep",
+      "description": "Search current filesystem text with ripgrep. Searches saved files and defaults to the current directory.",
+      "parameters": [
+        {
+          "name": "pattern",
+          "schema": { "type": "string" },
+          "description": "Required ripgrep regular expression.",
+          "required": true
+        },
+        {
+          "name": "path",
+          "schema": { "type": "string" },
+          "description": "Search directory or single file, absolute or relative to the current directory.",
+          "required": false
+        },
+        {
+          "name": "glob",
+          "schema": { "type": "array", "items": { "type": "string" } },
+          "description": "Include only paths matching these glob patterns.",
+          "required": false
+        },
+        {
+          "name": "exclude",
+          "schema": { "type": "array", "items": { "type": "string" } },
+          "description": "Glob patterns to exclude.",
+          "required": false
+        },
+        {
+          "name": "fixed_strings",
+          "schema": { "type": "boolean" },
+          "description": "Treat pattern as literal text instead of a regular expression. Default false.",
+          "required": false
+        },
+        {
+          "name": "case_sensitive",
+          "schema": { "type": "boolean" },
+          "description": "Match case sensitively. Default true.",
+          "required": false
+        },
+        {
+          "name": "show_hidden",
+          "schema": { "type": "boolean" },
+          "description": "Include hidden files and directories. Default false.",
+          "required": false
+        },
+        {
+          "name": "respect_ignore",
+          "schema": { "type": "boolean" },
+          "description": "Respect ripgrep and VCS ignore rules. Default true.",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "schema": { "type": "integer" },
+          "description": "Maximum matching lines returned. Default 200, maximum 5000.",
+          "required": false
+        },
+        {
+          "name": "timeout_ms",
+          "schema": { "type": "integer" },
+          "description": "Search timeout in milliseconds. Default 10000, maximum 60000.",
+          "required": false
+        }
+      ],
+      "return": { "name": "GrepResult", "schema": { "$ref": "#/schemas/GrepResult" } }
+    },
+    {
+      "name": "file",
+      "description": "Stream indexed document content search results by using the Recoll Python SDK.",
+      "parameters": [
+        {
+          "name": "query",
+          "schema": {
+            "type": "string"
+          },
+          "description": "Recoll query language string.",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "schema": {
+            "type": "integer"
+          },
+          "description": "Maximum number of result items. Default is 20.",
+          "required": false
+        },
+        {
+          "name": "offset",
+          "schema": {
+            "type": "integer"
+          },
+          "description": "Result offset. Default is 0.",
+          "required": false
+        },
+        {
+          "name": "folder",
+          "schema": {
+            "type": "string"
+          },
+          "description": "Optional folder path filter. If omitted, current directory (pwd/cd) is used.",
+          "required": false
+        },
+        {
+          "name": "with_snippet",
+          "schema": {
+            "type": "boolean"
+          },
+          "description": "Include snippet in each result item.",
+          "required": false
+        }
+      ],
+      "return": null,
+      "stream": {
+        "data": {
+          "name": "FileItem",
+          "schema": {
+            "$ref": "#/schemas/FileItem"
+          },
+          "description": "Single search result item."
+        }
+      }
+    }
+  ],
+  "schemas": {
+    "GlobResult": {
+      "type": "object",
+      "properties": {
+        "cwd": { "type": "string" },
+        "path": { "type": "string" },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": { "type": "string" },
+              "path_base64": { "type": "string" }
+            }
+          }
+        },
+        "returned": { "type": "integer" },
+        "complete": { "type": "boolean" },
+        "truncated": { "type": "boolean" },
+        "stop_reason": { "type": "string" },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "GrepResult": {
+      "type": "object",
+      "properties": {
+        "cwd": { "type": "string" },
+        "path": { "type": "string" },
+        "matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": { "type": "string" },
+              "path_base64": { "type": "string" },
+              "line_number": { "type": "integer" },
+              "text": { "type": "string" },
+              "text_truncated": { "type": "boolean" },
+              "text_base64": { "type": "string" }
+            }
+          }
+        },
+        "returned": { "type": "integer" },
+        "complete": { "type": "boolean" },
+        "truncated": { "type": "boolean" },
+        "stop_reason": { "type": "string" },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "FileItem": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "mime": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string",
+          "description": "UTC datetime in ISO-8601 format, e.g. 2026-03-05T12:34:56Z"
+        },
+        "bytes": {
+          "type": "integer"
+        },
+        "relevancy_rating": {
+          "type": "string"
+        },
+        "ipath": {
+          "type": "string"
+        },
+        "snippet": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

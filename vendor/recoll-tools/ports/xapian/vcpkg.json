@@ -1,0 +1,19 @@
+{
+  "name": "xapian",
+  "version": "1.4.26",
+  "description": "Xapian search engine library built from the source archive stored in vendor/recoll-tools",
+  "homepage": "https://xapian.org/",
+  "license": "GPL-2.0-or-later",
+  "supports": "(!arm | arm64) & !uwp & !xbox",
+  "dependencies": [
+    {
+      "name": "libuuid",
+      "platform": "!windows & !osx"
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    },
+    "zlib"
+  ]
+}

@@ -1,0 +1,10 @@
+# args
+ARG BUILD_TOOL_NAME=opentool-server-file
+
+# build
+RUN ./tool/build_standalone.sh
+
+# run (onedir mode: executable is inside dist/<name>/)
+WORKDIR dist/$BUILD_TOOL_NAME
+ENTRYPOINT ["./$BUILD_TOOL_NAME"]
+CMD []

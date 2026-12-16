@@ -1,0 +1,10 @@
+# args
+ARG BUILD_TOOL_NAME=opentool-server-file.exe
+
+# build
+RUN powershell -ExecutionPolicy Bypass -File tool\build_standalone.ps1
+
+# run
+WORKDIR dist
+ENTRYPOINT ["$BUILD_TOOL_NAME"]
+CMD []

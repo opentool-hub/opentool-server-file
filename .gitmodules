@@ -1,0 +1,3 @@
+[submodule "vendor/recoll"]
+	path = vendor/recoll
+	url = https://framagit.org/medoc92/recoll.git

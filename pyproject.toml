@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opentool-server-file"
+version = "0.2.1"
+description = "OpenTool file server powered by Recoll and ripgrep"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["opentool-python==0.2.0"]
+
+[project.scripts]
+opentool-server-file = "opentool_server_file.server:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+opentool_server_file = ["file_tool.json"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
